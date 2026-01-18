@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card animate">
+    <h2 class="fade delay-1">🔐 Student Login</h2>
+
+    <input 
+      type="email" 
+      id="email" 
+      placeholder="Email"
+      class="fade delay-2"
+    >
+
+    <input 
+      type="password" 
+      id="password" 
+      placeholder="Password"
+      class="fade delay-3"
+    >
+
+    <button 
+      onclick="login()" 
+      class="primary fade delay-4"
+    >
+      Login
+    </button>
+
+    <p 
+      id="error-msg" 
+      class="fade delay-5"
+      style="color:red; text-align:center;"
+    ></p>
+  </div>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>
+

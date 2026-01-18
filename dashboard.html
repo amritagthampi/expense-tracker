@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Quick inline styles for better expense list layout */
+    #expenseList {
+      list-style: none;
+      padding: 0;
+      margin-top: 10px;
+    }
+    .expense-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f7f7f7;
+      padding: 8px 10px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+    }
+    .expense-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .expense-top {
+      font-weight: bold;
+      margin-bottom: 3px;
+    }
+    .delete-btn {
+      background: #ff4d4d;
+      border: none;
+      color: white;
+      padding: 5px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .delete-btn:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>💸 Expense Tracker</h2>
+
+    <input type="date" id="date">
+    <input type="number" id="amount" placeholder="Amount (₹)">
+    <select id="category">
+      <option value="">Select Category</option>
+      <option>Food</option>
+      <option>Travel</option>
+      <option>Shopping</option>
+      <option>Bills</option>
+      <option>Other</option>
+    </select>
+    <select id="payment">
+      <option value="">Payment Method</option>
+      <option>Cash</option>
+      <option>Debit Card</option>
+      <option>Credit Card</option>
+      <option>UPI</option>
+      <option>Wallet</option>
+    </select>
+    <textarea id="description" placeholder="Notes (optional)"></textarea>
+    <label>Receipt (optional)</label>
+    <input type="file" id="receipt">
+
+    <button type="button" onclick="addExpense()" class="primary">
+      ➕ Add Expense
+    </button>
+
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <ul id="expenseList"></ul>
+
+    <button type="button" onclick="logout()" class="logout" style="background:red;color:white;">
+      🚪 Logout
+    </button>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
+
+  <script src="firebase.js"></script>
+  <script src="dashboard.js"></script>
+
+</body>
+</html>
